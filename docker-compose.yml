@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    env_file: .env
+
+  discord-bot:
+    build: ./discord-bot
+    depends_on:
+      - postgres
+    env_file: .env
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
